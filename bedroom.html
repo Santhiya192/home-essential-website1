@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bedroom Corner - Home Essentials</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      color: #333;
+    }
+    a { text-decoration: none; }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ff7043;
+      padding: 15px 30px;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar .logo { font-size: 1.5rem; font-weight: 600; }
+    .navbar ul {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar ul li { position: relative; }
+    .navbar ul li a,
+    .navbar ul li button {
+      color: white;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 4px;
+      transition: background 0.3s ease;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: block;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    .navbar ul li a:hover,
+    .navbar ul li button:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: orange;
+      color: black;
+      padding: 0;
+      border-radius: 5px;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+      min-width: 180px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 1100;
+    }
+    .dropdown-menu.show,
+    .dropdown:hover .dropdown-menu {
+      display: block;
+      opacity: 1;
+      visibility: visible;
+    }
+    .dropdown-menu li { width: 100%; }
+    .dropdown-menu li a {
+      color: black;
+      padding: 10px 16px;
+      text-align: left;
+    }
+    .dropdown-menu li a:hover {
+      background: #ff7043;
+      color: white;
+    }
+    #bedroom-products .product {
+      background: #111;
+      color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(60,60,60,0.10);
+      padding: 28px 24px 22px 24px;
+      width: 260px;
+      text-align: center;
+      transition: box-shadow 0.2s;
+      position: relative;
+    }
+    #bedroom-products .product img {
+      width: 220px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background: #222;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    #bedroom-products .product h3 {
+      color: #fff;
+      margin: 0 0 10px 0;
+      font-size: 1.2rem;
+    }
+    #bedroom-products .product p {
+      font-size: 1.1rem;
+      color: #ffd700;
+      margin: 0 0 18px 0;
+      font-weight: 600;
+    }
+    #bedroom-products .buy-btn {
+      background: #ffd700;
+      color: #111;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 18px;
+      margin: 6px 4px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+    #bedroom-products .buy-btn:hover {
+      background: #fff;
+      color: #111;
+    }
+    .buy-btn.add-cart-btn {
+      background-color: #ff7043;
+      color: #fff;
+    }
+    .buy-btn.add-cart-btn:hover {
+      background-color: #ff5733;
+      color: #fff;
+    }
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    #bedroom-products h2 {
+      text-align: center;
+      color: #111;
+    }
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+    @media (max-width: 700px) {
+      .product-grid { flex-direction: column; align-items: center; }
+      #bedroom-products .product { width: 90%; }
+      .navbar { flex-direction: column; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">🏡 Home Essentials</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li class="dropdown">
+        <a href="#" id="productToggle">Products ▾</a>
+        <ul class="dropdown-menu" id="productMenu">
+          <li><a href="lobby.html">Lobby Corner</a></li>
+          <li><a href="kitchen.html">Chef's Corner</a></li>
+          <li><a href="bathroom.html">Lavatory Corner</a></li>
+          <li><a href="bedroom.html">Sleeping Corner</a></li>
+          <li><a href="kids.html">Kids Corner</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="login.html" class="btn" id="loginBtn">Login</a></li>
+      <li><button id="logoutBtn" class="btn" style="display:none;">Logout</button></li>
+    </ul>
+  </nav>
+
+  <!-- Bedroom Products Section -->
+  <section class="product-section" id="bedroom-products">
+    <h2>Bedroom Corner Products</h2>
+    <div class="product-grid">
+      <div class="product">
+        <img src="image/bed-frame.jpg" alt="Bed Frame" />
+        <h3>Bed Frame</h3>
+        <p>₹4999.00</p>
+        <button class="buy-btn" onclick="buyNow('Bed Frame', '4999.00', 'image/bed-frame.jpg')">Buy Now</button>
+        <button class="buy-btn add-cart-btn" onclick="addToCart('Bed Frame', '4999.00', 'image/bed-frame.jpg')">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="image/mattress.jpg" alt="Mattress" />
+        <h3>Mattress</h3>
+        <p>₹7999.00</p>
+        <button class="buy-btn" onclick="buyNow('Mattress', '7999.00', 'image/mattress.jpg')">Buy Now</button>
+        <button class="buy-btn add-cart-btn" onclick="addToCart('Mattress', '7999.00', 'image/mattress.jpg')">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="image/night-stand.jpg" alt="Night Stand" />
+        <h3>Night Stand</h3>
+        <p>₹1999.00</p>
+        <button class="buy-btn" onclick="buyNow('Night Stand', '1999.00', 'image/night-stand.jpg')">Buy Now</button>
+        <button class="buy-btn add-cart-btn" onclick="addToCart('Night Stand', '1999.00', 'image/night-stand.jpg')">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="image/wardrobe.jpg" alt="Wardrobe" />
+        <h3>Wardrobe</h3>
+        <p>₹8999.00</p>
+        <button class="buy-btn" onclick="buyNow('Wardrobe', '8999.00', 'image/wardrobe.jpg')">Buy Now</button>
+        <button class="buy-btn add-cart-btn" onclick="addToCart('Wardrobe', '8999.00', 'image/wardrobe.jpg')">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="image/dressing-table.jpg" alt="Dressing Table" />
+        <h3>Dressing Table</h3>
+        <p>₹6499.00</p>
+        <button class="buy-btn" onclick="buyNow('Dressing Table', '6499.00', 'image/dressing-table.jpg')">Buy Now</button>
+        <button class="buy-btn add-cart-btn" onclick="addToCart('Dressing Table', '6499.00', 'image/dressing-table.jpg')">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="image/lamp.jpg" alt="Bedside Lamp" />
+        <h3>Bedside Lamp</h3>
+        <p>₹1299.00</p>
+        <button class="buy-btn" onclick="buyNow('Bedside Lamp', '1299.00', 'image/lamp.jpg')">Buy Now</button>
+        <button class="buy-btn add-cart-btn" onclick="addToCart('Bedside Lamp', '1299.00', 'image/lamp.jpg')">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="image/curtains.jpg" alt="Curtains" />
+        <h3>Window Curtains</h3>
+        <p>₹1499.00</p>
+        <button class="buy-btn" onclick="buyNow('Window Curtains', '1499.00', 'image/curtains.jpg')">Buy Now</button>
+        <button class="buy-btn add-cart-btn" onclick="addToCart('Window Curtains', '1499.00', 'image/curtains.jpg')">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="image/rug.jpg" alt="Rug" />
+        <h3>Soft Bedroom Rug</h3>
+        <p>₹2399.00</p>
+        <button class="buy-btn" onclick="buyNow('Soft Bedroom Rug', '2399.00', 'image/rug.jpg')">Buy Now</button>
+        <button class="buy-btn add-cart-btn" onclick="addToCart('Soft Bedroom Rug', '2399.00', 'image/rug.jpg')">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Home Essentials. All Rights Reserved.</p>
+  </footer>
+
+  <!-- JS Logic -->
+  <script src="js/cart.js"></script>
+  <script>
+    // Dropdown toggle
+    const productToggle = document.getElementById('productToggle');
+    const productMenu = document.getElementById('productMenu');
+    productToggle.addEventListener('click', function(e) {
+      e.preventDefault();
+      productMenu.classList.toggle('show');
+    });
+    window.addEventListener('click', function(e) {
+      if (!productToggle.contains(e.target) && !productMenu.contains(e.target)) {
+        productMenu.classList.remove('show');
+      }
+    });
+
+    // Login/Logout button logic
+    window.addEventListener('DOMContentLoaded', () => {
+      const loginBtn = document.getElementById('loginBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+      if (!loginBtn || !logoutBtn) return;
+      function updateNavButtons() {
+        const loggedIn = localStorage.getItem('loggedIn') === 'true';
+        loginBtn.style.display = loggedIn ? 'none' : 'inline-block';
+        logoutBtn.style.display = loggedIn ? 'inline-block' : 'none';
+      }
+      updateNavButtons();
+      logoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('loggedIn');
+        localStorage.removeItem('token');
+        localStorage.removeItem('userEmail');
+        localStorage.removeItem('userName');
+        alert('You have been logged out.');
+        updateNavButtons();
+        window.location.href = 'index.html';
+      });
+    });
+  </script>
+</body>
+</html>

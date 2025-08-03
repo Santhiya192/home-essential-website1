@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login</title>
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .login-container {
+      background: #fff;
+      padding: 2rem 2.5rem 2.5rem 2.5rem;
+      border-radius: 10px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.08);
+      width: 340px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 1.3rem;
+      color: #333;
+    }
+    select, input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 0.7rem;
+      margin: 0.7rem 0 1rem 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+    .show-password {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+    }
+    .show-password input[type="checkbox"] {
+      margin-right: 7px;
+    }
+    button {
+      width: 100%;
+      padding: 0.8rem;
+      background-color: #007bff;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .error-message {
+      color: #e74c3c;
+      font-size: 0.98rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    .success-message {
+      color: #27ae60;
+      font-size: 0.98rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    .register-link {
+      margin-top: 15px;
+      font-size: 0.95rem;
+    }
+    .register-link a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Login</h2>
+    <form id="loginForm" autocomplete="off">
+      <select id="roleSelect" required>
+        <option value="">Select Role</option>
+        <option value="admin">Admin</option>
+        <option value="user">User</option>
+      </select>
+      <div id="credentialsFields" style="display:none;">
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <div class="show-password">
+          <input type="checkbox" id="showPassword" />
+          <label for="showPassword">Show Password</label>
+        </div>
+      </div>
+      <div class="error-message" id="errorMsg"></div>
+      <div class="success-message" id="successMsg"></div>
+      <button type="submit" id="loginBtn" style="display:none;">Login</button>
+    </form>
+    <div class="register-link">
+      Don't have an account?
+      <a href="register.html">Register</a>
+    </div>
+  </div>
+
+  <script>
+    const roleSelect = document.getElementById('roleSelect');
+    const credentialsFields = document.getElementById('credentialsFields');
+    const loginBtn = document.getElementById('loginBtn');
+    const loginForm = document.getElementById('loginForm');
+    const errorMsg = document.getElementById('errorMsg');
+    const successMsg = document.getElementById('successMsg');
+    const showPasswordCheck = document.getElementById('showPassword');
+    const passwordInput = document.getElementById('password');
+
+    // Show/hide credentials fields based on role selection
+    roleSelect.addEventListener('change', function() {
+      errorMsg.style.display = 'none';
+      successMsg.style.display = 'none';
+      if (this.value === "admin" || this.value === "user") {
+        credentialsFields.style.display = 'block';
+        loginBtn.style.display = 'block';
+      } else {
+        credentialsFields.style.display = 'none';
+        loginBtn.style.display = 'none';
+      }
+    });
+
+    // Show/hide password
+    showPasswordCheck.addEventListener('change', function() {
+      passwordInput.type = this.checked ? "text" : "password";
+    });
+
+    // Backend-connected login logic
+    loginForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      errorMsg.style.display = 'none';
+      successMsg.style.display = 'none';
+
+      const role = roleSelect.value;
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (!role || !email || !password) {
+        errorMsg.textContent = "Please fill in all fields.";
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      try {
+        const res = await fetch("http://localhost:3001/api/users/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+
+        const result = await res.json();
+        console.log('Login response:', result); // Debug log
+
+        if (res.ok) {
+          // Store token and user info
+          localStorage.setItem('token', result.token);
+          localStorage.setItem('userId', result._id); // Store user ID explicitly
+          localStorage.setItem('userEmail', email);
+          localStorage.setItem('userName', result.name);
+          localStorage.setItem('userRole', result.role || 'user');
+
+          // Make sure we're comparing strings and handling undefined roles
+          const userRole = (result.role || 'user').toLowerCase();
+          const selectedRole = role.toLowerCase();
+          console.log('Role comparison:', { userRole, selectedRole }); // Debug log
+
+          if (userRole === selectedRole) {
+            if (userRole === "admin") {
+              window.location.href = "admin.html";
+            } else {
+              successMsg.textContent = "Login successful! Redirecting...";
+              successMsg.style.display = 'block';
+              setTimeout(() => {
+                window.location.href = "index.html";
+              }, 1000);
+            }
+          } else {
+            console.log('Role mismatch:', { userRole, selectedRole }); // Debug log
+            errorMsg.textContent = "Incorrect role selected for this account.";
+            errorMsg.style.display = 'block';
+            // Clear stored data on role mismatch
+            localStorage.removeItem('token');
+            localStorage.removeItem('userId');
+            localStorage.removeItem('userEmail');
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userRole');
+          }
+        } else {
+          errorMsg.textContent = result.message || "Login failed.";
+          errorMsg.style.display = 'block';
+        }
+      } catch (err) {
+        console.error('Login error:', err); // Debug log
+        errorMsg.textContent = "Server error. Try again.";
+        errorMsg.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

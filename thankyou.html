@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You</title>
+    <meta name="description" content="Thank you for contacting Home Essentials. We'll get back to you soon.">
+    <!-- Optional: Use Poppins font like your main site -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background-color: #f4f4f4;
+        }
+        .message {
+            font-size: 24px;
+            color: green;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 18px;
+            color: #ff7043;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 2px solid #ff7043;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        a:hover {
+            background: #ff7043;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Thank You!</h1>
+    <p class="message">Your message has been received. We will contact you soon.</p>
+
+    <!-- Button to go back to index.html -->
+    <a href="index.html">🏠 Back to Home</a>
+
+    <!-- Auto Redirect to Home Page After 5 Seconds -->
+    <script>
+        setTimeout(function(){
+            window.location.href = "index.html";
+        }, 5000);
+    </script>
+</body>
+</html>

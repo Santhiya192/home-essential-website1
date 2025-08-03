@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Orders</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: url('image/background.jpeg') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      min-height: 100vh;
+    }
+    .orders-container {
+      max-width: 700px;
+      margin: 60px auto;
+      background: rgba(255,255,255,0.92);
+      border-radius: 12px;
+      padding: 32px 28px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    }
+    h1 {
+      color: #ff7043;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .order {
+      border-bottom: 1px solid #eee;
+      padding: 18px 0;
+    }
+    .order:last-child {
+      border-bottom: none;
+    }
+    .order-items {
+      margin: 10px 0 0 0;
+      padding-left: 20px;
+    }
+    .order-items li {
+      margin-bottom: 6px;
+    }
+    .delete-btn {
+      background: #ff7043;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 7px 18px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+    .delete-btn:hover {
+      background: #e65100;
+    }
+    .back-link {
+      display: block;
+      margin-top: 20px;
+      text-align: center;
+      color: #ff7043;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="orders-container">
+    <h1>My Orders</h1>
+    <div id="ordersList">Loading...</div>
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </div>
+  <script>
+    async function fetchOrders() {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        document.getElementById('ordersList').innerHTML = '<p>Please login to view your orders.</p>';
+        return;
+      }
+      try {
+        const res = await fetch('http://localhost:3001/api/orders', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        if (!res.ok) throw new Error('Failed to fetch orders');
+        const orders = await res.json();
+        if (!orders.length) {
+          document.getElementById('ordersList').innerHTML = '<p>No orders found.</p>';
+          return;
+        }
+        document.getElementById('ordersList').innerHTML = orders.map(order => `
+          <div class="order" data-id="${order._id}">
+            <strong>Order #${order._id}</strong> <br>
+            <span>Date: ${new Date(order.createdAt).toLocaleString()}</span><br>
+            <span>Total: ₹${order.total}</span><br>
+            <span>Status: <b>${order.status}</b></span>
+            <ul class="order-items">
+              ${order.items.map(item =>
+                `<li>
+                  ${item.product ? item.product.name : item.name} - Qty: ${item.quantity}
+                </li>`
+              ).join('')}
+            </ul>
+            <button class="delete-btn" onclick="deleteOrder('${order._id}')">Delete Order</button>
+          </div>
+        `).join('');
+      } catch (err) {
+        document.getElementById('ordersList').innerHTML = '<p>Error loading orders.</p>';
+      }
+    }
+
+    async function deleteOrder(orderId) {
+      if (!confirm('Are you sure you want to delete this order?')) return;
+      const token = localStorage.getItem('token');
+      try {
+        const res = await fetch(`http://localhost:3001/api/orders/${orderId}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        if (!res.ok) throw new Error('Failed to delete order');
+        fetchOrders(); // Refresh list
+      } catch (err) {
+        alert('Error deleting order.');
+      }
+    }
+
+    fetchOrders();
+    window.deleteOrder = deleteOrder;
+  </script>
+</body>
+</html>

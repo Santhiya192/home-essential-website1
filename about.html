@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About Us - Home Essentials</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: url('image/about-bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+    /* Optional overlay for readability */
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.7);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 10px;
+      padding: 40px 30px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+      position: relative;
+      z-index: 1;
+    }
+    h1 {
+      color: #ff7043;
+      margin-bottom: 10px;
+      font-size: 2.5rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    h2 {
+      color: #e67e22;
+      margin-top: 30px;
+      font-size: 1.5rem;
+      font-weight: 500;
+    }
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 18px;
+      line-height: 1.7;
+    }
+    ul {
+      margin-top: 15px;
+      margin-bottom: 25px;
+      padding-left: 20px;
+      font-size: 1.08rem;
+    }
+    ul li {
+      margin-bottom: 8px;
+    }
+    .team {
+      display: flex;
+      gap: 30px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+    .member {
+      background: #f9f9f9;
+      border-radius: 8px;
+      padding: 18px;
+      flex: 1 1 200px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      margin-bottom: 20px;
+    }
+    .member img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      object-fit: cover;
+      border: 2px solid #ff7043;
+    }
+    .member h3 {
+      margin: 10px 0 5px 0;
+      font-size: 1.15rem;
+      color: #ff7043;
+    }
+    .member p {
+      margin: 0;
+      font-size: 1rem;
+      color: #666;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 30px;
+      color: #ff7043;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.1rem;
+      transition: color 0.2s;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+      color: #e67e22;
+    }
+    @media (max-width: 700px) {
+      .container {
+        padding: 20px 8px;
+      }
+      .team {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-overlay"></div>
+  <div class="container">
+    <h1>About Home Essentials</h1>
+    <p>
+      Welcome to Home Essentials! We are passionate about making your home more beautiful, comfortable, and functional. Our curated selection of products is designed to bring style and convenience to every corner of your house.
+    </p>
+    <p>
+      Founded in 2025, our mission is to provide high-quality, affordable home products with a focus on customer satisfaction and innovation. Whether you're looking for kitchen gadgets, cozy bedroom accessories, or fun items for kids, we've got you covered!
+    </p>
+    <h2>Our Team</h2>
+    <div class="team">
+      <div class="member">
+        <img src="image/santhiya.jpg" alt="Santhiya" />
+        <h3>Santhiya</h3>
+        <p>Founder & CEO</p>
+      </div>
+      <div class="member">
+        <img src="image/alex.jpg" alt="Alex Kumar" />
+        <h3>Alex Kumar</h3>
+        <p>Co-Founder & Product Lead</p>
+      </div>
+      <div class="member">
+        <img src="image/priya.jpg" alt="Priya Sharma" />
+        <h3>Priya Sharma</h3>
+        <p>Customer Support</p>
+      </div>
+    </div>
+    <h2>Why Choose Us?</h2>
+    <ul>
+      <li>✔️ Wide range of quality products</li>
+      <li>✔️ Fast and reliable shipping</li>
+      <li>✔️ Friendly customer support</li>
+      <li>✔️ 100% satisfaction guarantee</li>
+    </ul>
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </div>
+</body>
+</html>

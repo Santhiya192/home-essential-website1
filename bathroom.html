@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lavatory Corner - Home Essentials</title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      color: #333;
+    }
+    /* Remove underline from all links */
+    a {
+      text-decoration: none;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ff7043;
+      padding: 15px 30px;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    .navbar ul {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar ul li {
+      position: relative;
+    }
+    .navbar ul li a,
+    .navbar ul li button {
+      color: white;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 4px;
+      transition: background 0.3s ease;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: block;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    .navbar ul li a:hover,
+    .navbar ul li button:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+    /* Dropdown Menu */
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: orange;
+      color: black;
+      padding: 0;
+      border-radius: 5px;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+      min-width: 180px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 1100;
+    }
+    .dropdown-menu.show,
+    .dropdown:hover .dropdown-menu {
+      display: block;
+      opacity: 1;
+      visibility: visible;
+    }
+    .dropdown-menu li {
+      width: 100%;
+    }
+    .dropdown-menu li a {
+      color: black;
+      padding: 10px 16px;
+      text-align: left;
+    }
+    .dropdown-menu li a:hover {
+      background: #ff7043;
+      color: white;
+    }
+    /* Lavatory Product Cards */
+    #bathroom-products .product {
+      background: #111;
+      color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(60,60,60,0.10);
+      padding: 28px 24px 22px 24px;
+      width: 260px;
+      text-align: center;
+      transition: box-shadow 0.2s;
+      position: relative;
+    }
+    #bathroom-products .product h3 {
+      color: #fff;
+      margin: 0 0 10px 0;
+      font-size: 1.2rem;
+    }
+    #bathroom-products .product p {
+      font-size: 1.1rem;
+      color: #ffd700;
+      margin: 0 0 18px 0;
+      font-weight: 600;
+    }
+    #bathroom-products .product img {
+      width: 220px;           /* Set your desired width */
+      height: 160px;          /* Set your desired height */
+      object-fit: cover;      /* Ensures images fill the box nicely */
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background: #222;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #bathroom-products .buy-btn {
+      background: #ffd700;
+      color: #111;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 18px;
+      margin: 6px 4px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+    #bathroom-products .buy-btn:hover {
+      background: #fff;
+      color: #111;
+    }
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    /* Center the section heading */
+    #bathroom-products h2 {
+      text-align: center;
+    }
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+    @media (max-width: 700px) {
+      .product-grid { flex-direction: column; align-items: center; }
+      #bathroom-products .product { width: 90%; }
+      .navbar { flex-direction: column; gap: 10px; }
+    }
+    /* Modal styles */
+.img-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0; top: 0; width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+}
+.img-modal img {
+  max-width: 90vw;
+  max-height: 90vh;
+  border-radius: 8px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+.img-modal.active { display: flex; }
+.img-modal-close {
+  position: absolute;
+  top: 30px; right: 40px;
+  color: #fff;
+  font-size: 2.5rem;
+  cursor: pointer;
+  font-weight: bold;
+  z-index: 10000;
+  user-select: none;
+}
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">🏡 Home Essentials</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li class="dropdown">
+        <a href="#" id="productToggle">Products ▾</a>
+        <ul class="dropdown-menu" id="productMenu">
+          <li><a href="lobby.html">Lobby Corner</a></li>
+          <li><a href="kitchen.html">Chef's Corner</a></li>
+          <li><a href="bathroom.html">Lavatory Corner</a></li>
+          <li><a href="bedroom.html">Sleeping Corner</a></li>
+          <li><a href="kids.html">Kids Corner</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="login.html" class="btn" id="loginBtn">Login</a></li>
+      <li><button id="logoutBtn" class="btn" style="display:none;">Logout</button></li>
+    </ul>
+  </nav>
+
+  <!-- Bathroom Products Section -->
+  <section class="product-section" id="bathroom-products">
+    <h2 style="color:#111;">Lavatory Corner Products</h2>
+    <div class="product-grid">
+      <div class="product">
+        <img src="image/LuxuryBathTowel.jpg" alt="Luxury Bath Towel" class="zoomable"/>
+        <h3>Luxury Bath Towel</h3>
+        <p>₹399.00</p>
+        <button class="buy-btn" onclick="buyNow('Luxury Bath Towel', '399.00', 'image/LuxuryBathTowel.jpg')">Buy Now</button>
+        <button class="buy-btn add-cart-btn" onclick="addToCart('Luxury Bath Towel', '399.00', 'image/LuxuryBathTowel.jpg')">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="image/SoapDispenser.jpg" alt="Soap Dispenser" class="zoomable"/>
+        <h3>Soap Dispenser</h3>
+        <p>₹249.00</p>
+        <button class="buy-btn" onclick="buyNow('Soap Dispenser', '249.00', 'image/SoapDispenser.jpg')">Buy Now</button>
+        <button class="buy-btn add-cart-btn" onclick="addToCart('Soap Dispenser', '249.00', 'image/SoapDispenser.jpg')">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="image/BathroomMat.jpg" alt="Bathroom Mat" class="zoomable"/>
+        <h3>Bathroom Mat</h3>
+        <p>₹299.00</p>
+        <button class="buy-btn" onclick="buyNow('Bathroom Mat', '299.00', 'image/BathroomMat.jpg')">Buy Now</button>
+        <button class="buy-btn add-cart-btn" onclick="addToCart('Bathroom Mat', '299.00', 'image/BathroomMat.jpg')">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="image/ShowerCurtain.jpeg" alt="Shower Curtain" class="zoomable"/>
+        <h3>Shower Curtain</h3>
+        <p>₹499.00</p>
+        <button class="buy-btn" onclick="buyNow('Shower Curtain', '499.00', 'image/ShowerCurtain.jpeg')">Buy Now</button>
+        <button class="buy-btn add-cart-btn" onclick="addToCart('Shower Curtain', '499.00', 'image/ShowerCurtain.jpeg')">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="image/BathroomShelf.jpeg" alt="Bathroom Shelf" class="zoomable"/>
+        <h3>Bathroom Shelf</h3>
+        <p>₹799.00</p>
+        <button class="buy-btn" onclick="buyNow('Bathroom Shelf', '799.00', 'image/BathroomShelf.jpeg')">Buy Now</button>
+        <button class="buy-btn add-cart-btn" onclick="addToCart('Bathroom Shelf', '799.00', 'image/BathroomShelf.jpeg')">Add to Cart</button>
+      </div>
+      <div class="product">
+  <img src="image/ToothbrushHolder.jpg" alt="Toothbrush Holder" class="zoomable"/>
+  <h3>Toothbrush Holder</h3>
+  <p>₹199.00</p>
+  <button class="buy-btn" onclick="buyNow('Toothbrush Holder', '199.00', 'image/ToothbrushHolder.jpg')">Buy Now</button>
+  <button class="buy-btn add-cart-btn" onclick="addToCart('Toothbrush Holder', '199.00', 'image/ToothbrushHolder.jpg')">Add to Cart</button>
+</div>
+<div class="product">
+  <img src="image/BathroomMirror.jpeg" alt="Bathroom Mirror" class="zoomable"/>
+  <h3>Bathroom Mirror</h3>
+  <p>₹1299.00</p>
+  <button class="buy-btn" onclick="buyNow('Bathroom Mirror', '1299.00', 'image/BathroomMirror.jpeg')">Buy Now</button>
+  <button class="buy-btn add-cart-btn" onclick="addToCart('Bathroom Mirror', '1299.00', 'image/BathroomMirror.jpeg')">Add to Cart</button>
+</div>
+<div class="product">
+  <img src="image/LiquidSoap.jpg" alt="Liquid Soap" class="zoomable"/>
+  <h3>Liquid Soap</h3>
+  <p>₹149.00</p>
+  <button class="buy-btn" onclick="buyNow('Liquid Soap', '149.00', 'image/LiquidSoap.jpg')">Buy Now</button>
+  <button class="buy-btn add-cart-btn" onclick="addToCart('Liquid Soap', '149.00', 'image/LiquidSoap.jpg')">Add to Cart</button>
+</div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Home Essentials. All Rights Reserved.</p>
+  </footer>
+
+  <!-- JS Logic -->
+  <script src="js/cart.js"></script>
+  <script>
+    // Dropdown toggle
+    const productToggle = document.getElementById('productToggle');
+    const productMenu = document.getElementById('productMenu');
+    productToggle.addEventListener('click', function(e) {
+      e.preventDefault();
+      productMenu.classList.toggle('show');
+    });
+    window.addEventListener('click', function(e) {
+      if (!productToggle.contains(e.target) && !productMenu.contains(e.target)) {
+        productMenu.classList.remove('show');
+      }
+    });
+
+    // Login/Logout button logic
+    window.addEventListener('DOMContentLoaded', () => {
+      const loginBtn = document.getElementById('loginBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+      if (!loginBtn || !logoutBtn) return;
+      function updateNavButtons() {
+        const loggedIn = localStorage.getItem('loggedIn') === 'true';
+        loginBtn.style.display = loggedIn ? 'none' : 'inline-block';
+        logoutBtn.style.display = loggedIn ? 'inline-block' : 'none';
+      }
+      updateNavButtons();
+      logoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('loggedIn');
+        alert('You have been logged out.');
+        updateNavButtons();
+        window.location.href = 'index.html';
+      });
+    });
+
+document.querySelectorAll('.zoomable').forEach(img => {
+  img.style.cursor = 'zoom-in';
+  img.addEventListener('click', function() {
+    document.getElementById('imgModalImg').src = this.src;
+    document.getElementById('imgModal').classList.add('active');
+  });
+});
+document.getElementById('imgModalClose').onclick = function() {
+  document.getElementById('imgModal').classList.remove('active');
+};
+document.getElementById('imgModal').onclick = function(e) {
+  if (e.target === this) this.classList.remove('active');
+};
+  </script>
+</body>
+</html>

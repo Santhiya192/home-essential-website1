@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout - Home Essentials</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      min-height: 100vh;
+    }
+    .checkout-container {
+      max-width: 600px; /* reduced from 900px */
+      margin: 30px auto; /* slightly less margin */
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 18px 10px; /* reduced padding */
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px; /* reduced gap */
+    }
+    .checkout-summary, .checkout-form {
+      flex: 1 1 250px; /* reduced min width */
+    }
+    h2 {
+      margin-top: 0;
+      color: #ff7043;
+    }
+    .cart-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px 0;
+    }
+    .cart-list li {
+      margin-bottom: 10px;      /* reduced from 15px */
+      border-bottom: 1px solid #eee;
+      padding-bottom: 6px;      /* reduced from 10px */
+      display: flex;
+      align-items: center;
+      gap: 7px;                 /* reduced from 12px */
+      font-size: 0.97rem;       /* slightly smaller text */
+    }
+    .cart-list img {
+      width: 38px;              /* reduced from 60px */
+      height: 32px;             /* reduced from 50px */
+      object-fit: cover;
+      border-radius: 4px;
+    }
+    .cart-list .item-details {
+      flex: 1;
+    }
+    .cart-list .item-details span {
+      display: block;
+      color: #444;
+      font-size: 0.97rem;       /* slightly smaller text */
+    }
+    .total {
+      font-size: 1.08rem;       /* slightly smaller */
+      font-weight: 600;
+      text-align: right;
+      margin-top: 8px;          /* reduced from 10px */
+      color: #333;
+    }
+    form label {
+      display: block;
+      margin-bottom: 5px;
+      color: #333;
+      font-weight: 500;
+    }
+    form input, form textarea, form select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 18px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fafafa;
+    }
+    form textarea {
+      resize: vertical;
+    }
+    .btn {
+      background: #ff7043;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s;
+      width: 100%;
+    }
+    .btn:hover {
+      background: #ff5733;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: #ff7043;
+      text-decoration: underline;
+      font-size: 1rem;
+    }
+    @media (max-width: 800px) {
+      .checkout-container { flex-direction: column; gap: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="checkout-container">
+    <!-- Cart Summary -->
+    <div class="checkout-summary">
+      <h2>Order Summary</h2>
+      <ul class="cart-list" id="cartList"></ul>
+      <div class="total" id="orderTotal"></div>
+      <a href="cart.html" class="back-link">← Back to Cart</a>
+    </div>
+    <!-- Checkout Form -->
+    <div class="checkout-form">
+      <h2>Shipping Details</h2>
+      <form id="checkoutForm" autocomplete="off">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required autocomplete="name" />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required autocomplete="email" />
+
+        <label for="address">Address</label>
+        <textarea id="address" name="address" rows="3" required autocomplete="street-address"></textarea>
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required autocomplete="tel" pattern="[0-9]{10,}" />
+
+        <label for="payment">Payment Type</label>
+        <select id="payment" name="payment" required>
+          <option value="">Select Payment Type</option>
+          <option value="COD">Cash on Delivery</option>
+          <option value="Card">Credit/Debit Card</option>
+          <option value="UPI">UPI</option>
+        </select>
+
+        <button type="submit" class="btn">Place Order</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Check if user is logged in
+    function checkLogin() {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        alert('Please login first to continue with checkout');
+        window.location.href = 'login.html';
+        return false;
+      }
+      return true;
+    }
+
+    // Render cart summary
+    function renderCartSummary() {
+      if (!checkLogin()) return;
+
+      const cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+      const cartList = document.getElementById('cartList');
+      const orderTotal = document.getElementById('orderTotal');
+      cartList.innerHTML = '';
+      let total = 0;
+
+      if (cart.length === 0) {
+        cartList.innerHTML = '<li>Your cart is empty.</li>';
+        orderTotal.textContent = '';
+        document.getElementById('checkoutForm').style.display = 'none';
+        return;
+      }
+
+      cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <img src="${item.image}" alt="${item.name}" />
+          <div class="item-details">
+            <span><strong>${item.name}</strong></span>
+            <span>₹${item.price.toFixed(2)} × ${item.quantity}</span>
+            <span>Item Total: ₹${itemTotal.toFixed(2)}</span>
+          </div>
+        `;
+        cartList.appendChild(li);
+      });
+      orderTotal.textContent = `Total: ₹${total.toFixed(2)}`;
+    }
+
+    // Pre-fill user data if available
+    function prefillUserData() {
+      const userEmail = localStorage.getItem('userEmail');
+      const userName = localStorage.getItem('userName');
+      if (userEmail) {
+        document.getElementById('email').value = userEmail;
+      }
+      if (userName) {
+        document.getElementById('name').value = userName;
+      }
+    }
+
+    // Handle form submission
+    document.getElementById('checkoutForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      if (!checkLogin()) return;
+
+      const name = this.name.value.trim();
+      const email = this.email.value.trim();
+      const address = this.address.value.trim();
+      const phone = this.phone.value.trim();
+      const payment = this.payment.value;
+
+      if (!name || !email || !address || !phone || !payment) {
+        alert('Please fill in all fields.');
+        return;
+      }
+      if (!/^[0-9]{10,}$/.test(phone)) {
+        alert('Please enter a valid phone number.');
+        return;
+      }
+
+      const cartItems = JSON.parse(localStorage.getItem('cartItems') || '[]');
+      if (cartItems.length === 0) {
+        alert('Your cart is empty. Please add items before checking out.');
+        return;
+      }
+
+      try {
+        const response = await fetch('http://localhost:3001/api/orders/create', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${localStorage.getItem('token')}`
+          },
+          body: JSON.stringify({
+            shippingAddress: {
+              name,
+              email,
+              address,
+              phone,
+              paymentType: payment
+            },
+            items: cartItems.map(item => ({
+              name: item.name,
+              price: item.price,
+              image: item.image,
+              quantity: item.quantity
+            }))
+          })
+        });
+
+        const data = await response.json();
+        console.log('Order response:', data);
+
+        if (response.ok) {
+          alert('Order placed successfully! Thank you for shopping with us.');
+          localStorage.removeItem('cartItems');
+          window.location.href = 'thankyou.html';
+        } else {
+          if (response.status === 401) {
+            alert('Your session has expired. Please login again.');
+            window.location.href = 'login.html';
+          } else {
+            alert(data.message || 'Failed to place order. Please try again.');
+          }
+        }
+      } catch (error) {
+        console.error('Error placing order:', error);
+        alert('An error occurred. Please try again later.');
+      }
+    });
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCartSummary();
+      prefillUserData();
+    });
+  </script>
+</body>
+</html>

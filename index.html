@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home Essentials</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    /* General Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background-color: #f4f4f4; color: #333; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; padding: 0; margin: 0; }
+
+    /* Image Zoom Modal */
+    .zoom-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      overflow: hidden;
+    }
+    .zoom-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 90vw;
+      max-height: 90vh;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .zoom-content img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+    .zoom-controls {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+    .zoom-control {
+      background: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s ease;
+    }
+    .zoom-control:hover {
+      background: #f0f0f0;
+    }
+    .close-modal {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ff7043;
+      padding: 15px 30px;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar .logo { font-size: 1.5rem; font-weight: 600; }
+    .navbar ul { display: flex; gap: 20px; align-items: center; }
+    .navbar ul li { position: relative; }
+    .navbar ul li a,
+    .navbar ul li button {
+      color: white;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 4px;
+      transition: background 0.3s ease;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: block;
+    }
+    .navbar ul li a:hover,
+    .navbar ul li button:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: orange;
+      color: black;
+      padding: 0;
+      border-radius: 5px;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+      min-width: 180px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 1100;
+    }
+    .dropdown-menu.show,
+    .dropdown:hover .dropdown-menu {
+      display: block;
+      opacity: 1;
+      visibility: visible;
+    }
+    .dropdown-menu li { width: 100%; }
+    .dropdown-menu li a {
+      color: black;
+      padding: 10px 16px;
+      text-align: left;
+    }
+    .dropdown-menu li a:hover {
+      background: #ff7043;
+      color: white;
+    }
+
+    /* Banner Section */
+    .banner {
+      text-align: center;
+      background: url('image/background.jpeg') no-repeat center center/cover;
+      color: white;
+      padding: 100px 20px;
+      position: relative;
+      min-height: 50vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 1;
+    }
+    .banner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 2;
+    }
+    .banner h1,
+    .banner p,
+    .banner .btn {
+      position: relative;
+      z-index: 3;
+    }
+    .banner h1 {
+      font-size: 3rem;
+      font-weight: 600;
+      color: #FFD700;
+      margin-bottom: 10px;
+    }
+    .banner p {
+      font-size: 1.2rem;
+      color: #FFA500;
+      margin-bottom: 20px;
+    }
+    .banner .btn {
+      padding: 10px 25px;
+      background-color: #e67e22;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .banner .btn:hover { background-color: #d35400; }
+
+    /* Products Section */
+    .products,
+    .product-section {
+      padding: 50px 20px;
+      background-color: #fff;
+      text-align: center;
+      z-index: 5;
+    }
+    .products h2,
+    .product-section h2 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      justify-content: center;
+    }
+    .product {
+      background-color: #f1f1f1;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      width: 250px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    .product img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .product h3 { margin: 10px 0; font-size: 1.2rem; }
+    .product p { font-size: 1.1rem; color: #16a085; }
+    .buy-btn {
+      background-color: #ff7043;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      margin: 5px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s ease;
+      display: inline-block;
+    }
+    .buy-btn:hover { background-color: #ff5733; }
+
+    /* Contact Section */
+    .contact {
+      background-color: #ecf0f1;
+      padding: 50px 20px;
+      text-align: center;
+      position: relative;
+    }
+    .contact h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+    .contact-social {
+      margin-bottom: 18px;
+    }
+    .contact-social a {
+      color: #ff7043;
+      font-size: 2rem;
+      margin: 0 10px;
+      transition: color 0.2s;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .contact-social a:hover { color: #e67e22; }
+    .contact input,
+    .contact textarea {
+      width: 90%;
+      max-width: 500px;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      resize: vertical;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .contact button {
+      background-color: #8e44ad;
+      color: white;
+      padding: 10px 24px;
+      border: none;
+      border-radius: 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .contact button:hover { background-color: #6c3483; }
+    #contactMsg { margin-top: 10px; color: green; }
+
+    /* Footer */
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.6);
+    }
+    .modal-content {
+      background-color: #fff;
+      margin: 10% auto;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 400px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    .modal-content h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .modal-content input,
+    .modal-content select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    .modal-content .btn {
+      width: 100%;
+      background-color: #27ae60;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .modal-content .btn:hover { background-color: #219150; }
+    .close {
+      color: #ff7043;
+      font-size: 28px;
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .close:hover { color: #000; }
+    #loginBtn { font-size: 1rem; }
+    @media (max-width: 700px) {
+      .product-grid { flex-direction: column; }
+      .container { padding: 20px 8px; }
+      .team { flex-direction: column; gap: 10px; }
+    }
+
+    /* Zoomable Image Styles */
+    .zoomable {
+      transition: transform 0.3s ease;
+    }
+    .zoomable:hover {
+      transform: scale(1.1);
+    }
+
+    /* Modal styles */
+    .img-modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0; top: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+    .img-modal img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 8px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    }
+    .img-modal.active { display: flex; }
+    .img-modal-close {
+      position: absolute;
+      top: 30px; right: 40px;
+      color: #fff;
+      font-size: 2.5rem;
+      cursor: pointer;
+      font-weight: bold;
+      z-index: 10000;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- This div is for React to mount its components -->
+  <div id="root" style="display: contents;"></div>
+
+  <!-- Image Zoom Modal -->
+  <div id="zoomModal" class="zoom-modal">
+    <span class="close-modal" onclick="closeZoomModal()">&times;</span>
+    <div class="zoom-content">
+      <div class="zoom-controls">
+        <button class="zoom-control" onclick="zoomIn()">+</button>
+        <button class="zoom-control" onclick="zoomOut()">-</button>
+      </div>
+      <img id="zoomImage" src="" alt="">
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">🏡 Home Essentials</div>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li class="dropdown">
+        <a href="#" id="productToggle">Products ▾</a>
+        <ul class="dropdown-menu" id="productMenu">
+          <li><a href="lobby.html">Lobby Corner</a></li>
+          <li><a href="kitchen.html">Chef's Corner</a></li>
+          <li><a href="bathroom.html">Lavatory Corner</a></li>
+          <li><a href="bedroom.html">Sleeping Corner</a></li>
+          <li><a href="kids.html">Kids Corner</a></li>
+        </ul>
+      </li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="cart.html">Cart</a></li>
+      <a href="myorders.html">My Orders</a>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="login.html" class="btn" id="loginBtn">Login</a></li>
+      <li><button id="logoutBtn" class="btn" style="display:none;">Logout</button></li>
+    </ul>
+  </nav>
+
+  <!-- Banner -->
+  <header class="banner">
+    <h1>SS Home Essentials</h1>
+    <p>Enhance your home with our stylish, high-quality products</p>
+    <a href="#products" class="btn">Shop Now</a>
+  </header>
+
+  <!-- Products Section -->
+  <section class="product-section" id="products">
+    <h2>Our Products</h2>
+    <div class="product-grid">
+
+      <!-- Product Cards -->
+      <div class="product">
+        <img src="image/wooden spatula.jpeg" alt="Wooden Spatula Spoons" />
+        <h3>Wooden Spatula Spoons</h3>
+        <p>₹299.99</p>
+        <button class="buy-btn" onclick="buyNow('Wooden Spatula Spoons', '299.99', 'image/wooden spatula.jpeg')">Buy Now</button>
+        <button class="buy-btn add-cart-btn" onclick="addToCart('Wooden Spatula Spoons', '299.99', 'image/wooden spatula.jpeg')">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="image/modern lamp.jpeg" alt="Modern Lamp" />
+        <h3>Modern Lamp</h3>
+        <p>₹1500.99</p>
+        <button class="buy-btn" onclick="buyNow('Modern Lamp', '1500.99', 'image/modern lamp.jpeg')">Buy Now</button>
+        <button class="buy-btn add-cart-btn" onclick="addToCart('Modern Lamp', '1500.99', 'image/modern lamp.jpeg')">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="image/elegant rug.jpeg" alt="Elegant Rug" />
+        <h3>Elegant Rug</h3>
+        <p>₹499.99</p>
+        <button class="buy-btn" onclick="buyNow('Elegant Rug', '499.99', 'image/elegant rug.jpeg')">Buy Now</button>
+        <button class="buy-btn add-cart-btn" onclick="addToCart('Elegant Rug', '499.99', 'image/elegant rug.jpeg')">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="image/soap dispenser.jpeg" alt="Soap Dispenser" />
+        <h3>Soap Dispenser</h3>
+        <p>₹199.99</p>
+        <button class="buy-btn" onclick="buyNow('Soap Dispenser', '199.99', 'image/soap dispenser.jpeg')">Buy Now</button>
+        <button class="buy-btn add-cart-btn" onclick="addToCart('Soap Dispenser', '199.99', 'image/soap dispenser.jpeg')">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="image/kids swing.jpeg" alt="Kids Swing" />
+        <h3>Kids Swing</h3>
+        <p>₹1999.99</p>
+        <button class="buy-btn" onclick="buyNow('Kids Swing', '1999.99', 'image/kids.jpeg')">Buy Now</button>
+        <button class="buy-btn add-cart-btn" onclick="addToCart('Kids Swing', '1999.99', 'image/kids swing.jpeg')">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-social">
+      <a href="mailto:your@email.com" target="_blank" title="Email"><i class="fas fa-envelope"></i></a>
+      <a href="https://instagram.com/yourprofile" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://facebook.com/yourprofile" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+      <a href="tel:+911234567890" target="_blank" title="Phone"><i class="fas fa-phone"></i></a>
+    </div>
+    <form id="contactForm">
+      <input type="text" name="name" placeholder="Your Name" required><br>
+      <input type="email" name="email" placeholder="Your Email" required><br>
+      <textarea name="message" rows="4" placeholder="Your Message" required></textarea><br>
+      <button type="submit">Send</button>
+      <div id="contactMsg"></div>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Home Essentials. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Image Modal -->
+  <div class="img-modal" id="imgModal">
+    <span class="img-modal-close" id="imgModalClose">&times;</span>
+    <img id="imgModalImg" src="" alt="Zoomed image" />
+  </div>
+
+  <!-- JS Logic -->
+  <script src="js/cart.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const loginBtn = document.getElementById('loginBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+
+      function updateNavButtons() {
+        const token = localStorage.getItem('token');
+        loginBtn.style.display = token ? 'none' : 'inline-block';
+        logoutBtn.style.display = token ? 'inline-block' : 'none';
+      }
+
+      updateNavButtons();
+
+      logoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('userEmail');
+        localStorage.removeItem('userName');
+        localStorage.removeItem('userId');
+        alert('You have been logged out.');
+        updateNavButtons();
+        window.location.href = 'index.html';
+      });
+    });
+
+    // Updated Buy Now function
+    function buyNow(name, price, image) {
+      localStorage.setItem("productName", name);
+      localStorage.setItem("productPrice", price);
+      localStorage.setItem("productImage", image);
+      window.location.href = "checkouthome.html";
+    }
+
+    // Dropdown toggle
+    const productToggle = document.getElementById('productToggle');
+    const productMenu = document.getElementById('productMenu');
+
+    productToggle.addEventListener('click', function(e) {
+      e.preventDefault();
+      productMenu.classList.toggle('show');
+    });
+
+    window.addEventListener('click', function(e) {
+      if (!productToggle.contains(e.target) && !productMenu.contains(e.target)) {
+        productMenu.classList.remove('show');
+      }
+    });
+
+    // Contact Form AJAX
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const name = this.name.value;
+      const email = this.email.value;
+      const message = this.message.value;
+      const res = await fetch('http://localhost:3001/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message })
+      });
+      if (res.ok) {
+        document.getElementById('contactMsg').textContent = 'Thank you! We received your message.';
+        document.getElementById('contactMsg').style.color = 'green';
+        this.reset();
+      } else {
+        document.getElementById('contactMsg').textContent = 'Something went wrong. Please try again.';
+        document.getElementById('contactMsg').style.color = 'red';
+      }
+    });
+
+    // Image modal logic
+    const imgModal = document.getElementById('imgModal');
+    const imgModalImg = document.getElementById('imgModalImg');
+    const imgModalClose = document.getElementById('imgModalClose');
+
+    document.querySelectorAll('.product img').forEach(img => {
+      img.addEventListener('click', () => {
+        imgModalImg.src = img.src;
+        imgModal.classList.add('active');
+      });
+    });
+
+    imgModalClose.addEventListener('click', () => {
+      imgModal.classList.remove('active');
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target === imgModal) {
+        imgModal.classList.remove('active');
+      }
+    });
+  </script>
+
+  <script>
+    // Global variables and functions
+    let currentScale = 1;
+    const maxScale = 3;
+    const minScale = 0.5;
+
+    // Modal functions
+    function openZoomModal(imageSrc) {
+      const modal = document.getElementById('zoomModal');
+      const zoomImage = document.getElementById('zoomImage');
+      zoomImage.src = imageSrc;
+      currentScale = 1; // Reset scale when opening
+      modal.style.display = 'block';
+    }
+
+    function closeZoomModal() {
+      const modal = document.getElementById('zoomModal');
+      modal.style.display = 'none';
+    }
+
+    // Zoom functions
+    function zoomIn() {
+      if (currentScale < maxScale) {
+        currentScale += 0.1;
+        document.getElementById('zoomImage').style.transform = `scale(${currentScale})`;
+      }
+    }
+
+    function zoomOut() {
+      if (currentScale > minScale) {
+        currentScale -= 0.1;
+        document.getElementById('zoomImage').style.transform = `scale(${currentScale})`;
+      }
+    }
+
+    // Buy Now function
+    function buyNow(name, price, image) {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        window.location.href = '/login.html';
+        return;
+      }
+      
+      fetch('/api/orders', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          name,
+          price,
+          image
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        alert('Order placed successfully!');
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('Error placing order. Please try again.');
+      });
+    }
+
+    // DOM Content Loaded
+    document.addEventListener('DOMContentLoaded', () => {
+      // Add click event to product images
+      const productImages = document.querySelectorAll('.product img');
+      productImages.forEach(img => {
+        img.addEventListener('click', () => {
+          openZoomModal(img.src);
+        });
+      });
+
+      // Login/Logout functionality
+      const loginBtn = document.getElementById('loginBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+
+      function updateNavButtons() {
+        const token = localStorage.getItem('token');
+        if (token) {
+          loginBtn.style.display = 'none';
+          logoutBtn.style.display = 'block';
+        } else {
+          loginBtn.style.display = 'block';
+          logoutBtn.style.display = 'none';
+        }
+      }
+
+      updateNavButtons();
+
+      logoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('token');
+        updateNavButtons();
+      });
+
+      // Dropdown functionality
+      const productToggle = document.getElementById('productToggle');
+      const productMenu = document.getElementById('productMenu');
+
+      productToggle.addEventListener('click', () => {
+        productMenu.classList.toggle('show');
+      });
+
+      // Close dropdown when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!productToggle.contains(e.target) && !productMenu.contains(e.target)) {
+          productMenu.classList.remove('show');
+        }
+      });
+
+      // Modal close event listeners
+      // Close modal when clicking outside
+      window.onclick = function(event) {
+        const modal = document.getElementById('zoomModal');
+        if (event.target === modal) {
+          closeZoomModal();
+        }
+      };
+
+      // Close modal when pressing Escape key
+      document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+          closeZoomModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+</html>
